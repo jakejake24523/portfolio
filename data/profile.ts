@@ -20,7 +20,7 @@ export const profile = {
   avatar: "/avatar.png",
   resume: "/resume.pdf",
   socials: {
-    github: "",
+    github: "https://github.com/jakejake24523",
     linkedin: "https://www.linkedin.com/in/jake-geronimo-51b42240a/",
     facebook: "https://www.facebook.com/jake.geronimo.796/",
   },
