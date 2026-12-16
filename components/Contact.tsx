@@ -1,14 +1,26 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Check, Copy, Download, Mail, Send } from "lucide-react";
+import { AlertCircle, Check, CheckCircle2, Copy, Download, Loader2, Mail, Send } from "lucide-react";
 import { profile } from "@/data/profile";
 import Section from "./Section";
 import SocialLinks from "./SocialLinks";
 
-/** The form opens the visitor's email app with the message pre-filled — free, no backend needed. */
+type Status = "idle" | "sending" | "sent" | "error";
+
+function openMailApp(name: string, email: string, message: string) {
+  const subject = `Portfolio inquiry from ${name}`;
+  const body = `${message}\n\n— ${name} (${email})`;
+  window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+/**
+ * Sends the message to your inbox through Web3Forms (free, no backend needed).
+ * Without a key, it opens the visitor's email app with the message pre-filled instead.
+ */
 export default function Contact() {
   const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
 
   async function copyEmail() {
     try {
@@ -20,12 +32,41 @@ export default function Contact() {
     }
   }
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const subject = `Portfolio inquiry from ${data.get("name")}`;
-    const body = `${data.get("message")}\n\n— ${data.get("name")} (${data.get("email")})`;
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const name = String(data.get("name") ?? "");
+    const email = String(data.get("email") ?? "");
+    const message = String(data.get("message") ?? "");
+
+    if (!profile.contactFormKey) {
+      openMailApp(name, email, message);
+      return;
+    }
+
+    setStatus("sending");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: profile.contactFormKey,
+          subject: `Portfolio inquiry from ${name}`,
+          from_name: "Portfolio contact form",
+          name,
+          email,
+          message,
+          botcheck: data.get("botcheck") ? true : "", // hidden spam trap
+        }),
+      });
+      const result = (await res.json()) as { success?: boolean };
+      if (!res.ok || !result.success) throw new Error("Send failed");
+      setStatus("sent");
+      form.reset();
+    } catch {
+      setStatus("error");
+    }
   }
 
   const field =
@@ -78,13 +119,33 @@ export default function Contact() {
             <span className="text-muted">Message</span>
             <textarea name="message" required rows={5} className={`${field} resize-none`} placeholder="Hi! We'd love to talk about…" />
           </label>
-          <button
-            type="submit"
-            className="inline-flex items-center gap-2 rounded-full bg-white/10 px-6 py-3 font-medium transition-colors hover:bg-white/15"
-          >
-            <Send className="size-4" />
-            Send message
-          </button>
+          {/* Spam trap: hidden from people, bots fill it in */}
+          <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className="inline-flex items-center gap-2 rounded-full bg-white/10 px-6 py-3 font-medium transition-colors hover:bg-white/15 disabled:opacity-60"
+            >
+              {status === "sending" ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
+              {status === "sending" ? "Sending…" : "Send message"}
+            </button>
+            <p role="status" aria-live="polite" className="text-sm">
+              {status === "sent" && (
+                <span className="inline-flex items-center gap-1.5 text-teal">
+                  <CheckCircle2 className="size-4" /> Thanks! Your message was sent. I&apos;ll get back to you soon.
+                </span>
+              )}
+              {status === "error" && (
+                <span className="inline-flex flex-wrap items-center gap-1.5 text-magenta">
+                  <AlertCircle className="size-4" /> Couldn&apos;t send right now. Please email me at{" "}
+                  <a href={`mailto:${profile.email}`} className="underline">
+                    {profile.email}
+                  </a>
+                </span>
+              )}
+            </p>
+          </div>
         </form>
       </div>
     </Section>

@@ -19,6 +19,9 @@ export const profile = {
   status: "Open to internships",
   avatar: "/avatar.png",
   resume: "/resume.pdf",
+  // Web3Forms access key: the contact form sends messages to your email through it.
+  // It is meant to be public. Set to "" to fall back to opening the visitor's email app.
+  contactFormKey: "e433701b-06f8-47b7-b3ac-4755d4a73988",
   socials: {
     github: "https://github.com/jakejake24523",
     linkedin: "https://www.linkedin.com/in/jake-geronimo-51b42240a/",
