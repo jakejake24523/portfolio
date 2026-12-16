@@ -66,6 +66,40 @@ export const projects: Project[] = [
     ],
     keywords: ["quiz", "cybersecurity quiz", "security game", "phishing quiz", "cyber quiz"],
   },
+  {
+    slug: "mini-donut-books",
+    title: "Mini Donut Books",
+    summary:
+      "An accounting information system for a small mini-donut business: record a sale once and the books update themselves.",
+    category: "Web App",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Vitest"],
+    year: "2026",
+    role: "Designer & developer",
+    image: "/projects/mini-donut-books.png",
+    featured: true,
+    problem:
+      "The business kept its records in a spreadsheet, typing the same numbers into the sales, expenses, daily income and capital sheets by hand. Totals drifted and profit was hard to trust.",
+    solution:
+      "A web app where each sale, purchase, expense or withdrawal is entered once. It posts a balanced journal entry automatically and updates the ledger, trial balance, daily income statement and financial statements, with ingredient costing driving the cost of goods sold.",
+    highlights: [
+      "Full accounting cycle automated: journal, ledger, trial balance, income statement, owner's equity and balance sheet",
+      "Ingredient costing and inventory, so every sale records its cost of goods sold",
+      "Append-only books: mistakes are voided with a reversing entry, never deleted",
+      "Admin and owner roles enforced by Postgres row-level security, with an activity log",
+      "Email-confirmed sign-up, password reset, verified recovery email and optional 2-step login",
+      "Money stored in whole centavos; 140+ tests, including database tests against a real Postgres",
+    ],
+    keywords: [
+      "accounting",
+      "accounting information system",
+      "ais",
+      "bookkeeping",
+      "donut",
+      "mini donut",
+      "financial statements",
+      "supabase",
+    ],
+  },
   // ✏️ Add your school or personal projects here (copy the object above).
 ];
 
