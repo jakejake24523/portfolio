@@ -12,6 +12,8 @@ export const profile = {
     "Outside of class I've earned four Cisco certifications covering networking fundamentals, device configuration, IP addressing and troubleshooting, and cybersecurity. I'm especially interested in game development, web development, advanced programming languages, and databases.",
   ],
   location: "Quezon City, Philippines",
+  // Your live website address (used for link previews)
+  siteUrl: "https://jake-geronimo.vercel.app",
   email: "geronimojake2003@gmail.com",
   phone: "09940623934", // set to "" to hide it from the site and chatbot
   availability: "Open to internships and entry-level opportunities in software, web development, and IT.",

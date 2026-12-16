@@ -12,6 +12,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(profile.siteUrl),
   title: {
     default: `${profile.name} — ${profile.roles[0]}`,
     template: `%s · ${profile.name}`,
