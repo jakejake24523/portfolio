@@ -67,15 +67,15 @@ export const projects: Project[] = [
     keywords: ["quiz", "cybersecurity quiz", "security game", "phishing quiz", "cyber quiz"],
   },
   {
-    slug: "mini-donut-books",
-    title: "Mini Donut Books",
+    slug: "accounting-information-system",
+    title: "Accounting Information System",
     summary:
-      "An accounting information system for a small mini-donut business: record a sale once and the books update themselves.",
+      "A web app that keeps the books of a small mini-donut business: record a sale once and the journal, ledger and statements update themselves.",
     category: "Web App",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Vitest"],
     year: "2026",
     role: "Designer & developer",
-    image: "/projects/mini-donut-books.png",
+    image: "/projects/accounting-information-system.png",
     featured: true,
     problem:
       "The business kept its records in a spreadsheet, typing the same numbers into the sales, expenses, daily income and capital sheets by hand. Totals drifted and profit was hard to trust.",
