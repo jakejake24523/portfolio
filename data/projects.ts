@@ -29,6 +29,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     year: "2026",
     role: "Designer & developer",
+    image: "/projects/orbit-portfolio.png",
     featured: true,
     problem:
       "I wanted a portfolio that stands out to recruiters but is still fast, accessible, and easy to update.",
