@@ -41,6 +41,30 @@ export const projects: Project[] = [
     ],
     keywords: ["this website", "this site", "chatbot", "portfolio website"],
   },
+  {
+    slug: "cyber-quiz-arena",
+    title: "Cyber Quiz Arena",
+    summary:
+      "A cybersecurity quiz game with shuffled rounds, instant explanations and saved best scores.",
+    category: "Web App",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    year: "2026",
+    role: "Designer & developer",
+    image: "/projects/cyber-quiz-arena.png",
+    github: "https://github.com/jakejake24523/cyber-quiz-arena",
+    featured: true,
+    problem:
+      "Security awareness training is often dry, so people click through it without remembering the lessons.",
+    solution:
+      "A fast, game-style quiz on phishing, passwords and network security. Every answer is explained right away, and rounds are reshuffled so replaying still tests real knowledge.",
+    highlights: [
+      "24 questions across 3 categories, with questions and answers shuffled every round",
+      "Instant right/wrong feedback with an explanation for every question",
+      "Best score per category saved in the browser",
+      "Question data checked at build time, so a broken question can't ship",
+    ],
+    keywords: ["quiz", "cybersecurity quiz", "security game", "phishing quiz", "cyber quiz"],
+  },
   // ✏️ Add your school or personal projects here (copy the object above).
 ];
 
