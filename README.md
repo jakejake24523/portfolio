@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Orbit — Space / Aurora Portfolio
 
-## Getting Started
+A dark, futuristic portfolio built with Next.js, Tailwind CSS and Framer Motion, featuring **Ask Orbit** — a free, scripted chatbot next to the avatar that answers visitor questions about projects, skills, experience and contact info.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Make it yours
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All content lives in `data/` — the website **and** the chatbot read from these files, so you only edit in one place.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| File | What to change |
+| --- | --- |
+| `data/profile.ts` | Name, initials, roles, bio, location, email, socials, stats, avatar, resume |
+| `data/projects.ts` | One object per project (shows in grid, constellation, `/projects/<slug>` page, and chatbot) |
+| `data/skills.ts` | Skill groups |
+| `data/experience.ts` | Timeline (education, thesis, internships, jobs) |
 
-## Learn More
+Files to add to `public/`:
 
-To learn more about Next.js, take a look at the following resources:
+- `public/avatar.png` → then set `avatar: "/avatar.png"` in `data/profile.ts`
+- `public/resume.pdf` → your CV (used by every "Download CV" button)
+- `public/projects/<name>.png` → project screenshots, then set `image: "/projects/<name>.png"`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Adding a project
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Copy one of the objects in `data/projects.ts`, give it a unique `slug`, and fill in the fields. Add `keywords` with words visitors might use to ask about it (e.g. `["thesis", "capstone"]`). That's it — the chatbot learns it automatically.
 
-## Deploy on Vercel
+## How the chatbot works
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`lib/bot/` — no AI, no API key, no cost. It runs entirely in the browser.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. `normalize.ts` lowercases and strips punctuation ("Next.js" → "nextjs").
+2. `matcher.ts` fixes small typos ("projcts" → "projects"), then checks, in order: a project name → a technology → a follow-up about the last project ("what tools did it use?") → a general topic (contact, skills, resume…) → a polite fallback.
+3. `intents.ts` holds the keywords for each topic and builds the replies from `data/`.
+
+To tweak what the bot understands, add words to `INTENT_KEYWORDS` in `lib/bot/intents.ts`.
+
+**Upgrading to real AI later:** `getReply()` in `lib/bot/matcher.ts` is the only function the chat UI calls. Replace it with a call to an API route that uses an LLM and the UI keeps working.
+
+## Deploy (free)
+
+1. Push this folder to a GitHub repository.
+2. Go to [vercel.com](https://vercel.com), import the repo, click **Deploy**.
+3. You get a `your-project.vercel.app` URL (custom domains are optional).
