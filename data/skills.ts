@@ -11,17 +11,27 @@ export const skills: SkillGroup[] = [
   {
     title: "Programming Languages",
     icon: "languages",
-    items: ["Python", "Java", "JavaScript", "C#", "C++", "C"],
+    items: ["Python", "Java", "JavaScript", "TypeScript", "C#", "C++", "C"],
   },
   {
     title: "Web",
     icon: "frontend",
-    items: ["JavaScript", "CSS"],
+    items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Framer Motion", "Responsive design"],
   },
   {
     title: "Databases",
     icon: "database",
-    items: ["SQL", "MySQL"],
+    items: ["SQL", "MySQL", "PostgreSQL", "Supabase", "Row-level security"],
+  },
+  {
+    title: "Backend & Cloud",
+    icon: "backend",
+    items: ["Next.js Server Actions", "Supabase Auth", "Zod validation", "Email (SMTP)", "Vercel"],
+  },
+  {
+    title: "Tools & Testing",
+    icon: "tools",
+    items: ["Git", "GitHub", "VS Code", "Vitest", "Unit testing"],
   },
   {
     title: "Networking",
@@ -31,7 +41,7 @@ export const skills: SkillGroup[] = [
   {
     title: "Cybersecurity",
     icon: "security",
-    items: ["Security fundamentals", "Risk assessment", "Threat awareness", "Vulnerability management"],
+    items: ["Security fundamentals", "Risk assessment", "Threat awareness", "Vulnerability management", "Authentication & access control", "Security headers (CSP)"],
   },
   {
     title: "Interests",
