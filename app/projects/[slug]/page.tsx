@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import ProjectThumb from "@/components/ProjectThumb";
 import TechTags from "@/components/TechTags";
 import { getProject, projects } from "@/data/projects";
+import { profile } from "@/data/profile";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -15,7 +16,19 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
-  return project ? { title: project.title, description: project.summary } : {};
+  if (!project) return {};
+  return {
+    title: project.title,
+    description: project.summary,
+    // Page-level openGraph replaces the layout's, so repeat what link previews need
+    openGraph: {
+      title: project.title,
+      description: project.summary,
+      type: "article",
+      url: `/projects/${project.slug}`,
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${profile.name} — Portfolio` }],
+    },
+  };
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {

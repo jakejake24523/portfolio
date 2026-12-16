@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     title: `${profile.name} — Portfolio`,
     description: profile.tagline,
     type: "website",
+    url: "/",
   },
 };
 
