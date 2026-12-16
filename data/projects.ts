@@ -52,6 +52,7 @@ export const projects: Project[] = [
     role: "Designer & developer",
     image: "/projects/cyber-quiz-arena.png",
     github: "https://github.com/jakejake24523/cyber-quiz-arena",
+    live: "https://cyber-quiz-arena.vercel.app",
     featured: true,
     problem:
       "Security awareness training is often dry, so people click through it without remembering the lessons.",
