@@ -1,4 +1,4 @@
-import { Brain, CodeXml, Database, Gamepad2, Monitor, Network, Server, ShieldCheck, Smartphone, Wrench } from "lucide-react";
+import { Brain, CodeXml, Database, Gamepad2, Joystick, Monitor, Network, Server, ShieldCheck, Smartphone, Wrench } from "lucide-react";
 import { skills, type SkillGroup } from "@/data/skills";
 import Section from "./Section";
 
@@ -8,6 +8,7 @@ const ICONS: Record<SkillGroup["icon"], typeof Monitor> = {
   backend: Server,
   database: Database,
   mobile: Smartphone,
+  game: Joystick,
   ai: Brain,
   tools: Wrench,
   network: Network,

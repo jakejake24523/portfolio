@@ -1,9 +1,9 @@
 // ✏️ Group your skills however you like. `icon` must be one of the keys in
-// components/Skills.tsx (languages, frontend, backend, database, mobile, network, security, tools, ai, interests).
+// components/Skills.tsx (languages, frontend, backend, database, mobile, game, network, security, tools, ai, interests).
 
 export type SkillGroup = {
   title: string;
-  icon: "languages" | "frontend" | "backend" | "database" | "mobile" | "network" | "security" | "tools" | "ai" | "interests";
+  icon: "languages" | "frontend" | "backend" | "database" | "mobile" | "game" | "network" | "security" | "tools" | "ai" | "interests";
   items: string[];
 };
 
@@ -32,6 +32,11 @@ export const skills: SkillGroup[] = [
     title: "Tools & Testing",
     icon: "tools",
     items: ["Git", "GitHub", "VS Code", "Vitest", "Unit testing"],
+  },
+  {
+    title: "Game Development",
+    icon: "game",
+    items: ["Unity 6", "Unity", "Input System", "2D Physics"],
   },
   {
     title: "Networking",
