@@ -101,6 +101,32 @@ export const projects: Project[] = [
       "supabase",
     ],
   },
+  {
+    slug: "bastion-3d",
+    title: "Bastion 3D",
+    summary:
+      "A top-down 3D survival game in Unity: defend your outpost against waves of monsters that get tougher every stage.",
+    category: "Game",
+    tech: ["Unity 6", "C#"],
+    year: "2026",
+    role: "Designer & developer",
+    image: "/projects/bastion-3d.png",
+    github: "https://github.com/jakejake24523/bastion-3d",
+    live: "https://github.com/jakejake24523/bastion-3d/releases",
+    featured: true,
+    problem:
+      "I wanted to build a complete game loop, not just a prototype: something that stays challenging over many stages and rewards smart upgrades, while running smoothly on ordinary PCs.",
+    solution:
+      "A Windows survival game made in Unity with C#. The player defends a bunker, earns coins from each kill and spends them on weapons, turrets, soldiers and building upgrades between stages. Monster health and damage follow a tuned formula per stage and difficulty, and a spawn budget keeps the scene light.",
+    highlights: [
+      "Five modes (Easy to Extreme, plus Endless), each with its own saved best stage",
+      "Seven enemy types, including a Titan boss every fifth stage, with health that scales every stage",
+      "Upgrades for three weapons, turrets, allied soldiers and four base facilities",
+      "Five enterable buildings with NPC events, a waypoint tracker and a minimap",
+      "All 3D units and buildings assembled from meshes in code, supporting Built-In and URP pipelines",
+    ],
+    keywords: ["game", "unity", "c#", "bastion", "survival game", "3d game", "tower defense", "shooter"],
+  },
   // ✏️ Add your school or personal projects here (copy the object above).
 ];
 
