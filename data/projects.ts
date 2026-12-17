@@ -127,6 +127,56 @@ export const projects: Project[] = [
     ],
     keywords: ["game", "unity", "c#", "bastion", "survival game", "3d game", "tower defense", "shooter"],
   },
+  {
+    slug: "manhole-mayhem",
+    title: "Manhole Mayhem",
+    summary:
+      "A 2-player local fighting game in Unity: pick a fighter and knock your rival into an open manhole.",
+    category: "Game",
+    tech: ["Unity", "C#", "Input System"],
+    year: "2026",
+    role: "Solo designer & developer",
+    image: "/projects/manhole-mayhem.png",
+    github: "https://github.com/jakejake24523/manhole-mayhem",
+    live: "https://github.com/jakejake24523/manhole-mayhem/releases",
+    featured: true,
+    problem:
+      "I wanted a couch fighting game that two friends can pick up in seconds, on keyboard or controllers, but that still rewards timing and positioning.",
+    solution:
+      "A Unity 2D brawler where the street itself is the hazard: open manholes end a round on a ring-out. Five landed hits stun the opponent, fighters can body-push each other, and the first to two ring-outs wins.",
+    highlights: [
+      "8 fighters with animated portraits and 5 street arenas",
+      "Stun after five hits, body-pushing, and 12-frame manhole fall animations",
+      "Xbox and PlayStation controller support through Unity's Input System, plus keyboard for both players",
+      "Full menu flow: title, fighter lock-in, arena select, pause, overtime, rematch",
+    ],
+    keywords: ["game", "unity", "c#", "fighting game", "manhole", "brawler", "multiplayer", "controller"],
+  },
+  {
+    slug: "chibi-balance-brawl",
+    title: "Chibi Balance Brawl",
+    summary:
+      "A 2-player 2D brawler in Unity 6: fight on a tilting beam and knock your rival off with punches and elemental skills.",
+    category: "Game",
+    tech: ["Unity 6", "C#", "2D Physics"],
+    year: "2026",
+    role: "Solo designer & developer",
+    image: "/projects/chibi-balance-brawl.png",
+    github: "https://github.com/jakejake24523/chibi-balance-brawl",
+    live: "https://github.com/jakejake24523/chibi-balance-brawl/releases",
+    featured: true,
+    problem:
+      "I wanted to turn a simple physics idea, two players sharing a balance beam, into a fast competitive game that is easy to learn but hard to master.",
+    solution:
+      "A Unity 6 2D game where the beam tilts with the fighters' weight. Players manage health, a 3-hit punch combo, double jumps and a cooldown-based water or fire skill to push their rival off; first to five points wins.",
+    highlights: [
+      "Physics-driven tilting beam using 2D rigidbodies and a hinge joint",
+      "100 HP per player, 3-hit combos, double jump and elemental projectiles with cooldowns",
+      "96 aligned animation frames played by a custom sprite frame player, with movement and hit effects",
+      "Desktop HUD with health, combo and skill panels, scoreboard and on-screen control guides",
+    ],
+    keywords: ["game", "unity", "c#", "chibi", "balance", "brawler", "2d game", "physics game"],
+  },
   // ✏️ Add your school or personal projects here (copy the object above).
 ];
 
