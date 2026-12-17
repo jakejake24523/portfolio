@@ -109,7 +109,7 @@ export const projects: Project[] = [
     category: "Game",
     tech: ["Unity 6", "C#"],
     year: "2026",
-    role: "Designer & developer",
+    role: "Solo designer & developer",
     image: "/projects/bastion-3d.png",
     github: "https://github.com/jakejake24523/bastion-3d",
     live: "https://github.com/jakejake24523/bastion-3d/releases",
